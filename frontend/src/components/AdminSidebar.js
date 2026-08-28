@@ -3,68 +3,92 @@ import { NavLink } from "react-router-dom";
 function AdminSidebar() {
 
   const links = [
+
     {
       name: "Dashboard",
       path: "/admin/dashboard",
-      icon: "🏠"
+      icon: "🏠",
     },
+
     {
       name: "Students",
       path: "/admin/students",
-      icon: "👨‍🎓"
+      icon: "👨‍🎓",
     },
+
     {
       name: "Attendance",
       path: "/admin/attendance",
-      icon: "📋"
+      icon: "📋",
     },
+
     {
       name: "QR Scanner",
       path: "/admin/scan",
-      icon: "📷"
+      icon: "📷",
     },
+
     {
       name: "Users",
       path: "/admin/users",
-      icon: "👥"
+      icon: "👥",
     },
-    {
-      name: "Reports",
-      path: "/admin/reports",
-      icon: "📊"
-    },
+
+    // Reports removed
+
     {
       name: "Settings",
       path: "/admin/settings",
-      icon: "⚙️"
-    }
+      icon: "⚙️",
+    },
+
   ];
 
- 
 
   return (
 
-    <aside className="fixed left-0 top-0 w-64 h-screen bg-gray-900 text-white hidden md:block">
+    <aside className="fixed left-0 top-0 w-64 h-screen bg-gray-950 text-white hidden md:block shadow-xl">
 
-      <div className="p-6 border-b border-gray-700">
 
-        <h1 className="text-xl font-bold">
-          Attendance System
-        </h1>
+      {/* BRAND */}
 
-        <p className="text-gray-400 text-sm">
-          Admin Panel
-        </p>
+      <div className="p-6 border-b border-gray-800">
+
+        <div className="flex items-center gap-3">
+
+          <div className="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center text-xl shadow-lg">
+
+            ✓
+
+          </div>
+
+          <div>
+
+            <h1 className="text-lg font-bold">
+              Attendance
+            </h1>
+
+            <p className="text-gray-500 text-xs">
+              Management System
+            </p>
+
+          </div>
+
+        </div>
 
       </div>
 
 
-      <div className="p-5 border-b border-gray-700">
+      {/* ADMIN PROFILE */}
+
+      <div className="p-5 border-b border-gray-800">
 
         <div className="flex items-center gap-3">
 
-          <div className="w-11 h-11 rounded-full bg-blue-600 flex items-center justify-center font-bold">
+          <div className="w-11 h-11 rounded-full bg-blue-600 flex items-center justify-center font-bold text-lg">
+
             D
+
           </div>
 
           <div>
@@ -73,7 +97,7 @@ function AdminSidebar() {
               David
             </p>
 
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-gray-500">
               Administrator
             </p>
 
@@ -84,7 +108,9 @@ function AdminSidebar() {
       </div>
 
 
-      <nav className="p-4 space-y-2">
+      {/* NAVIGATION */}
+
+      <nav className="p-4 space-y-1.5">
 
         {links.map((link) => (
 
@@ -92,19 +118,29 @@ function AdminSidebar() {
             key={link.path}
             to={link.path}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 rounded-lg transition ${
+              `
+              flex
+              items-center
+              gap-3
+              px-4
+              py-3
+              rounded-xl
+              transition-all
+              duration-200
+              ${
                 isActive
-                  ? "bg-blue-600"
-                  : "text-gray-300 hover:bg-gray-800"
-              }`
+                  ? "bg-blue-600 text-white shadow-lg shadow-blue-900/20"
+                  : "text-gray-400 hover:bg-gray-900 hover:text-white"
+              }
+              `
             }
           >
 
-            <span>
+            <span className="text-lg">
               {link.icon}
             </span>
 
-            <span>
+            <span className="font-medium">
               {link.name}
             </span>
 
@@ -115,9 +151,26 @@ function AdminSidebar() {
       </nav>
 
 
-     
+      {/* BOTTOM */}
+
+      <div className="absolute bottom-0 left-0 right-0 p-4">
+
+        <div className="rounded-xl bg-gray-900 p-4">
+
+          <p className="text-xs text-gray-500">
+            Admin Panel
+          </p>
+
+          <p className="text-sm font-medium text-gray-300 mt-1">
+            Secure Administration
+          </p>
+
+        </div>
+
+      </div>
 
     </aside>
+
   );
 }
 

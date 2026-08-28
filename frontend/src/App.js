@@ -1,4 +1,3 @@
-
 import {
   BrowserRouter,
   Routes,
@@ -25,25 +24,42 @@ import Reports from "./admin/Reports";
 import Settings from "./admin/Settings";
 
 // ===============================
-// USER PAGES
+// PUBLIC USER PAGE
 // ===============================
 
 import UserDashboard from "./user/UserDashboard";
 
+
 function App() {
+
   return (
+
     <BrowserRouter>
 
       <Routes>
 
-        {/* =========================
-            LOGIN
-        ========================= */}
+
+        {/* =================================
+            PUBLIC HOME
+            No login required
+        ================================= */}
 
         <Route
           path="/"
-          element={<Navigate to="/login" replace />}
-        />
+          element={<UserLayout />}
+        >
+
+          <Route
+            index
+            element={<UserDashboard />}
+          />
+
+        </Route>
+
+
+        {/* =================================
+            ADMIN LOGIN
+        ================================= */}
 
         <Route
           path="/login"
@@ -51,9 +67,10 @@ function App() {
         />
 
 
-        {/* =========================
+        {/* =================================
             ADMIN AREA
-        ========================= */}
+            LOGIN REQUIRED
+        ================================= */}
 
         <Route
           path="/admin"
@@ -65,6 +82,7 @@ function App() {
         >
 
           {/* /admin → /admin/dashboard */}
+
           <Route
             index
             element={
@@ -75,43 +93,57 @@ function App() {
             }
           />
 
+
           {/* ADMIN DASHBOARD */}
+
           <Route
             path="dashboard"
             element={<AdminDashboard />}
           />
 
+
           {/* STUDENTS */}
+
           <Route
             path="students"
             element={<Students />}
           />
 
+
           {/* ATTENDANCE */}
+
           <Route
             path="attendance"
             element={<Attendance />}
           />
 
-          {/* SCAN QR */}
+
+          {/* QR SCANNER */}
+
           <Route
             path="scan"
             element={<Scan />}
           />
 
+
           {/* USERS */}
+
           <Route
             path="users"
             element={<Users />}
           />
 
+
           {/* REPORTS */}
+
           <Route
             path="reports"
             element={<Reports />}
           />
 
+
           {/* SETTINGS */}
+
           <Route
             path="settings"
             element={<Settings />}
@@ -120,48 +152,42 @@ function App() {
         </Route>
 
 
-        {/* =========================
-            USER AREA
-        ========================= */}
+        {/* =================================
+            OLD USER URL
+            Redirect to public homepage
+        ================================= */}
 
         <Route
           path="/user"
           element={
-            <ProtectedRoute role="user">
-              <UserLayout />
-            </ProtectedRoute>
+            <Navigate
+              to="/"
+              replace
+            />
           }
-        >
-
-          {/* /user → /user/dashboard */}
-          <Route
-            index
-            element={
-              <Navigate
-                to="dashboard"
-                replace
-              />
-            }
-          />
-
-          {/* USER DASHBOARD */}
-          <Route
-            path="dashboard"
-            element={<UserDashboard />}
-          />
-
-        </Route>
+        />
 
 
-        {/* =========================
+        <Route
+          path="/user/dashboard"
+          element={
+            <Navigate
+              to="/"
+              replace
+            />
+          }
+        />
+
+
+        {/* =================================
             PAGE NOT FOUND
-        ========================= */}
+        ================================= */}
 
         <Route
           path="*"
           element={
             <Navigate
-              to="/login"
+              to="/"
               replace
             />
           }
@@ -170,8 +196,8 @@ function App() {
       </Routes>
 
     </BrowserRouter>
+
   );
 }
 
 export default App;
-

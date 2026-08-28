@@ -211,7 +211,7 @@ const ADMIN_USERNAME = "David";
 const ADMIN_PASSWORD = "david@123";
 
 const USER_USERNAME = "user";
-const USER_PASSWORD = "user123";
+const USER_PASSWORD = "user@123";
 
 // ===============================
 // LOGIN

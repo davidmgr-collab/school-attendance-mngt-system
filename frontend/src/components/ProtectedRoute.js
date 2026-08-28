@@ -1,14 +1,12 @@
-
 import { Navigate, useLocation } from "react-router-dom";
 
 function ProtectedRoute({ children, role }) {
   const location = useLocation();
 
-  // Get login information
   const token = localStorage.getItem("token");
   const userString = localStorage.getItem("user");
 
-  // User is not logged in
+  // No login information
   if (!token || !userString) {
     return (
       <Navigate
@@ -21,7 +19,6 @@ function ProtectedRoute({ children, role }) {
 
   let user;
 
-  // Read saved user
   try {
     user = JSON.parse(userString);
   } catch (error) {
@@ -30,65 +27,27 @@ function ProtectedRoute({ children, role }) {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
 
-    return (
-      <Navigate
-        to="/login"
-        replace
-      />
-    );
+    return <Navigate to="/login" replace />;
   }
 
-  // Make sure the user has a role
-  if (!user.role) {
+  // User information is invalid
+  if (!user || !user.role) {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
 
-    return (
-      <Navigate
-        to="/login"
-        replace
-      />
-    );
+    return <Navigate to="/login" replace />;
   }
 
   // Check required role
   if (role && user.role !== role) {
-
-    // Admin belongs in admin dashboard
     if (user.role === "admin") {
-      return (
-        <Navigate
-          to="/admin/dashboard"
-          replace
-        />
-      );
+      return <Navigate to="/admin/dashboard" replace />;
     }
 
-    // Normal user belongs in user dashboard
-    if (user.role === "user") {
-      return (
-        <Navigate
-          to="/user/dashboard"
-          replace
-        />
-      );
-    }
-
-    // Unknown role
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-
-    return (
-      <Navigate
-        to="/login"
-        replace
-      />
-    );
+    return <Navigate to="/" replace />;
   }
 
-  // User is authenticated and has correct role
   return children;
 }
 
 export default ProtectedRoute;
-
